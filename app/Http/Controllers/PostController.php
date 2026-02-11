@@ -9,7 +9,11 @@ class PostController extends Controller
 {
     public function index()
     {
-        return Post::with('user:id,username,avatar')
+        $posts = Post::with([
+                'user:id,username,avatar',
+                'comments.user:id,username,avatar'
+            ])
+            ->withCount(['likes', 'comments'])
             ->latest()
             ->get()
             ->map(function ($post) {
@@ -18,8 +22,9 @@ class PostController extends Controller
                     : null;
                 return $post;
             });
-    }
 
+        return response()->json($posts);
+    }
 
     public function store(Request $request)
     {

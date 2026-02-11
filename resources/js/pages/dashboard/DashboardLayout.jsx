@@ -21,7 +21,6 @@ export default function DashboardLayout() {
     navigate("/login", { replace: true });
   };
 
-  // -----------------------------
   // Hard lock: cek token & user setiap mount
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -31,13 +30,11 @@ export default function DashboardLayout() {
     }
   }, [navigate, user?.id]);
 
-  // -----------------------------
   // Simpan last active URL di localStorage setiap pindah halaman
   useEffect(() => {
     localStorage.setItem("lastDashboardUrl", location.pathname);
   }, [location.pathname]);
 
-  // -----------------------------
   // Sync URL & logout antar tab
   useEffect(() => {
     const syncTab = (e) => {

@@ -8,7 +8,7 @@ export default function DashboardPosts() {
 
   const user = JSON.parse(localStorage.getItem("user"));
 
-  // -----------------------------
+
   // Ambil data posts
   const fetchPosts = async () => {
     try {
@@ -29,7 +29,7 @@ export default function DashboardPosts() {
     fetchPosts();
   }, []);
 
-  // -----------------------------
+
   // Modal hapus
   const openDeleteModal = (post) => {
     setSelectedPost(post);
@@ -40,7 +40,7 @@ export default function DashboardPosts() {
     setSelectedPost(null);
   };
 
-  // -----------------------------
+
   // Hapus post
   const handleDelete = async () => {
     if (!selectedPost) return;
@@ -74,7 +74,7 @@ export default function DashboardPosts() {
     }
   };
 
-  // -----------------------------
+
   // Listener sinkronisasi antar tab
   useEffect(() => {
     const handleStorage = (e) => {

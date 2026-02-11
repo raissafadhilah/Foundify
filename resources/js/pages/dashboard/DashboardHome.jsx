@@ -22,7 +22,7 @@ export default function DashboardHome() {
       </div>
 
       <div className="grid grid-cols-3 gap-6">
-        <Stat title="Total Posts" icon="📝" value={data?.posts} />
+        <Stat title="Total Posts" icon="📝" value={data?.total_posts} />
         <Stat title="Likes" icon="❤️" value={data?.likes} />
         <Stat title="Comments" icon="💬" value={data?.comments} />
       </div>
@@ -30,7 +30,7 @@ export default function DashboardHome() {
       <div className="bg-white rounded-3xl border p-6">
         <h2 className="font-bold mb-4">Recent Activity</h2>
 
-        {data?.recent?.map((post) => (
+        {data?.recent_posts?.map((post) => (
           <div key={post.id} className="flex gap-4 p-4 hover:bg-gray-50 rounded-xl">
             <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
               📍
